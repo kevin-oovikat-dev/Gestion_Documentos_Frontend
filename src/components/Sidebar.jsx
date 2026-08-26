@@ -9,7 +9,7 @@ function Sidebar() {
           Resumen
         </NavLink>
         <NavLink to="/dashboard/documents">Documentos</NavLink>
-        <NavLink to="/dashboard/settings">Configuración</NavLink>
+        <NavLink to="/dashboard/personal">Personal</NavLink>
       </nav>
     </aside>
   )

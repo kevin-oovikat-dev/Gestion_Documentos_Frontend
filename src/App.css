@@ -126,6 +126,20 @@ button.secondary {
   gap: 18px;
 }
 
+.document-logo-panel {
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  border-radius: 20px;
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+}
+
+.document-logo-panel img {
+  width: min(82%, 300px);
+  height: auto;
+}
+
 .mini-card {
   background: linear-gradient(135deg, #eff6ff, #dbeafe);
   border: 1px solid rgba(96, 165, 250, 0.35);
@@ -293,7 +307,7 @@ button.secondary {
 
 .dashboard-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -314,6 +328,197 @@ button.secondary {
 .dashboard-card strong {
   color: #0f172a;
   font-size: 2rem;
+}
+
+.documents-page {
+  display: grid;
+  gap: 24px;
+}
+
+.documents-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+
+.documents-toolbar p {
+  color: #64748b;
+}
+
+.documents-toolbar button,
+.document-form button {
+  flex-shrink: 0;
+}
+
+.document-form {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid #bfdbfe;
+  border-radius: 16px;
+  background: #f8fbff;
+}
+
+.document-form label {
+  display: grid;
+  gap: 7px;
+  color: #334155;
+  font-weight: 600;
+}
+
+.document-form input:not([type='checkbox']),
+.document-form textarea,
+.document-form select {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 11px 12px;
+  background: #fff;
+  color: #0f172a;
+  font: inherit;
+}
+
+.document-form textarea {
+  resize: vertical;
+}
+
+.document-visibility {
+  display: flex !important;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 9px !important;
+}
+
+.document-visibility input {
+  width: 16px;
+  height: 16px;
+}
+
+.documents-section {
+  padding: 24px;
+  border: 1px solid #dbe3ee;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);
+}
+
+.documents-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.documents-section-heading h2 {
+  color: #0f172a;
+  font-size: 1.2rem;
+}
+
+.documents-section-heading span {
+  min-width: 32px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.documents-list {
+  display: grid;
+  gap: 10px;
+}
+
+.document-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.document-item h3 {
+  color: #1e293b;
+  font-size: 1rem;
+}
+
+.document-item p,
+.documents-empty,
+.documents-status {
+  margin-top: 6px;
+  color: #64748b;
+}
+
+.document-type {
+  flex-shrink: 0;
+  color: #475569;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.personal-section {
+  padding: 24px;
+  border: 1px solid #dbe3ee;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);
+}
+
+.personal-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.personal-heading h2 {
+  color: #0f172a;
+  font-size: 1.2rem;
+}
+
+.personal-heading p {
+  margin-top: 6px;
+  color: #64748b;
+}
+
+.personal-heading > span {
+  flex-shrink: 0;
+  color: #1d4ed8;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.personal-list {
+  display: grid;
+}
+
+.personal-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.personal-item h3 {
+  color: #1e293b;
+  font-size: 1rem;
+}
+
+.personal-item p {
+  margin-top: 4px;
+  color: #64748b;
+}
+
+.personal-item strong {
+  flex-shrink: 0;
+  color: #1d4ed8;
 }
 
 @media (max-width: 768px) {
@@ -357,6 +562,22 @@ button.secondary {
 
   .dashboard-content {
     padding: 28px 16px 48px;
+  }
+
+  .documents-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .document-item {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .personal-heading,
+  .personal-item {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .dashboard-heading {

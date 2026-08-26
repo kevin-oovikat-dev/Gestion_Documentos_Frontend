@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Navbar from '../../components/Navbar.jsx'
+import documentLogo from '../../assets/document-logo.svg'
 
 function Home() {
   return (
@@ -24,13 +25,8 @@ function Home() {
             </div>
           </div>
           <div className="hero-panel">
-            <div className="mini-card">
-              <span className="mini-label">Documentos</span>
-              <strong>1,248</strong>
-            </div>
-            <div className="mini-card accent">
-              <span className="mini-label">Usuarios activos</span>
-              <strong>96</strong>
+            <div className="document-logo-panel">
+              <img src={documentLogo} alt="Gestión de documentos" />
             </div>
           </div>
         </section>

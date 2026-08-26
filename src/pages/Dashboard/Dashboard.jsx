@@ -1,12 +1,36 @@
-import { Link, Outlet, useLocation } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, Navigate, Outlet, useLocation } from 'react-router-dom'
 import Navbar from '../../components/Navbar.jsx'
 import Sidebar from '../../components/Sidebar.jsx'
+import { getDashboardSummary } from '../../services/api.js'
 
 function Dashboard() {
   const location = useLocation()
   const isDocuments = location.pathname.includes('/documents')
-  const isSettings = location.pathname.includes('/settings')
-  const title = isDocuments ? 'Documentos' : isSettings ? 'Configuración' : 'Resumen'
+  const isPersonal = location.pathname.includes('/personal')
+  const isSummary = location.pathname === '/dashboard'
+  const title = isDocuments ? 'Documentos' : isPersonal ? 'Personal' : 'Resumen'
+  const [summary, setSummary] = useState(null)
+  const [summaryError, setSummaryError] = useState('')
+  const [isAuthenticated, setIsAuthenticated] = useState(Boolean(localStorage.getItem('token')))
+
+  useEffect(() => {
+    if (!isSummary || !isAuthenticated) return
+
+    getDashboardSummary()
+      .then(setSummary)
+      .catch((error) => {
+        if (error.status === 401 || error.status === 403) {
+          setIsAuthenticated(false)
+          return
+        }
+        setSummaryError(error.message || 'No se pudo cargar el resumen')
+      })
+  }, [isAuthenticated, isSummary])
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />
+  }
 
   return (
     <div className="app-shell">
@@ -23,15 +47,20 @@ function Dashboard() {
               Cerrar sesión
             </Link>
           </div>
-          {location.pathname === '/dashboard' && (
+          {isSummary && summaryError && <p className="error-message">{summaryError}</p>}
+          {isSummary && !summaryError && (
             <div className="dashboard-grid">
               <div className="dashboard-card">
                 <span className="mini-label">Documentos registrados</span>
-                <strong>1,248</strong>
+                <strong>{summary ? summary.privateDocuments : '...'}</strong>
               </div>
               <div className="dashboard-card accent">
-                <span className="mini-label">Usuarios activos</span>
-                <strong>96</strong>
+                <span className="mini-label">Documentos públicos</span>
+                <strong>{summary ? summary.publicDocuments : '...'}</strong>
+              </div>
+              <div className="dashboard-card">
+                <span className="mini-label">Usuarios registrados</span>
+                <strong>{summary ? summary.registeredUsers : '...'}</strong>
               </div>
             </div>
           )}
