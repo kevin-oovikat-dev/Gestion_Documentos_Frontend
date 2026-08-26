@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate, Outlet, useLocation } from 'react-router-dom'
 import Navbar from '../../components/Navbar.jsx'
 import Sidebar from '../../components/Sidebar.jsx'
-import { getDashboardSummary } from '../../services/api.js'
+import { getDashboardSummary, hasValidToken } from '../../services/api.js'
 
 function Dashboard() {
   const location = useLocation()
@@ -12,7 +12,13 @@ function Dashboard() {
   const title = isDocuments ? 'Documentos' : isPersonal ? 'Personal' : 'Resumen'
   const [summary, setSummary] = useState(null)
   const [summaryError, setSummaryError] = useState('')
-  const [isAuthenticated, setIsAuthenticated] = useState(Boolean(localStorage.getItem('token')))
+  const [isAuthenticated, setIsAuthenticated] = useState(hasValidToken)
+
+  const handleLogout = () => {
+    localStorage.removeItem('token')
+    localStorage.removeItem('user')
+    setIsAuthenticated(false)
+  }
 
   useEffect(() => {
     if (!isSummary || !isAuthenticated) return
@@ -43,7 +49,7 @@ function Dashboard() {
               <span className="eyebrow">Panel de control</span>
               <h1>{title}</h1>
             </div>
-            <Link className="button-link secondary" to="/">
+            <Link className="button-link secondary" to="/" onClick={handleLogout}>
               Cerrar sesión
             </Link>
           </div>
